@@ -1,4 +1,5 @@
 ---
+studyGroup: 자격증
 title: "NVIDIA NCP-AAI"
 description: "NVIDIA Certified Professional: Agentic AI의 공개 출제 범위를 따라 정리한 시험 준비 노트."
 summary: "에이전트 설계부터 개발, 평가, 배포와 운영까지 공부한 기록."

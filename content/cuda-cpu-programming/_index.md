@@ -1,4 +1,5 @@
 ---
+studyGroup: 실습
 title: "CUDA 프로그래밍"
 description: "CUDA for LLMs를 읽으며 GPU 프로그래밍과 트랜스포머 커널을 공부한 기록."
 showTableOfContents: false

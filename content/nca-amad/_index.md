@@ -1,4 +1,5 @@
 ---
+studyGroup: 자격증
 title: "NVIDIA NCA-AMAD"
 description: "NVIDIA AI Model & Application Development 자격증 취득 후기와 1장부터 8장까지의 학습 노트."
 summary: "Agentic AI부터 데이터, 추론, 모델 맞춤화, 배포와 운영까지."

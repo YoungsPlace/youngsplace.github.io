@@ -1,4 +1,5 @@
 ---
+studyGroup: 실습
 title: "Local AI Models on a Mac"
 description: "Mac에서 로컬 AI 모델을 공부하며 남기는 스터디 기록."
 showTableOfContents: false

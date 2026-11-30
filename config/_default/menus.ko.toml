@@ -1,60 +1,44 @@
 [[main]]
-name = "Local AI Models on a Mac"
-pageRef = "local-ai-models-on-a-mac"
-weight = 5
-[[main]]
-name = "CUDA"
-pageRef = "cuda-cpu-programming"
-weight = 6
-[[main]]
-name = "NVIDIA NCA-AMAD"
-pageRef = "nca-amad"
-weight = 7
-[[main]]
-name = "Agentic AI"
-pageRef = "agentic-ai"
-weight = 8
-[[main]]
-name = "NCP-AAI"
-pageRef = "ncp-aai"
-weight = 9
-[[main]]
-name = "공부 노트"
-pageRef = "notes"
-weight = 10
-[[main]]
 name = "논문 리뷰"
 pageRef = "papers"
-weight = 20
+weight = 10
+
 [[main]]
+name = "기술 노트"
+pageRef = "notes"
+weight = 20
+
+[[main]]
+name = "스터디"
+pageRef = "studies"
+weight = 30
+
+[[footer]]
+name = "서재"
+pageRef = "books"
+weight = 10
+
+[[footer]]
 name = "사진 기록"
 pageRef = "journal"
-weight = 30
-[[main]]
+weight = 20
+
+[[footer]]
 name = "소개"
 pageRef = "about"
-weight = 40
+weight = 30
 
 [[footer]]
 name = "글쓰기 안내"
 pageRef = "notes/writing-guide"
-weight = 10
+weight = 40
 
-[[main]]
-identifier = "github"
-pre = "github"
-title = "GitHub"
+[[footer]]
+name = "GitHub"
 url = "https://github.com/YoungsPlace"
 weight = 50
 
-[[main]]
-identifier = "linkedin"
-pre = "linkedin"
-title = "LinkedIn"
+[[footer]]
+name = "LinkedIn"
 url = "https://www.linkedin.com/in/youngjoo-kim94/"
 weight = 60
-
-[[main]]
-name = "서재"
-pageRef = "books"
-weight = 35

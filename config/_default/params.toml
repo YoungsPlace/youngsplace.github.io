@@ -13,11 +13,8 @@ showThemeAttribution = false
 showAppearanceSwitcher = true
 showScrollToTop = true
 [homepage]
-layout = "page"
-showRecent = true
-showRecentItems = 6
-cardView = true
-showMoreLink = false
+layout = "archive"
+showRecent = false
 [article]
 showDate = true
 showAuthor = false

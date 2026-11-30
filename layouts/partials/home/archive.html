@@ -1,0 +1,49 @@
+{{ $posts := where site.RegularPages "Date.IsZero" false }}
+{{ $pager := .Paginate $posts.ByDate.Reverse }}
+<div class="yp-index yp-home">
+  <section class="yp-feed">
+    <h1>최근 글</h1>
+    <ul class="yp-feed-list">
+      {{ range $pager.Pages }}
+        <li>
+          <div class="yp-byline">
+            <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.LinkTitle }}</a>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+          </div>
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ with .Params.summary }}<p>{{ . | plainify }}</p>{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+    {{ partial "pagination.html" . }}
+  </section>
+  <aside class="yp-side">
+    {{ $studies := where site.Sections "Params.studyGroup" "in" (slice "실습" "자격증") }}
+    {{ with $studies }}
+      <section>
+        <h2>스터디</h2>
+        <ul>
+          {{ range first 3 .ByLastmod.Reverse }}
+            <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{ end }}
+        </ul>
+        {{ with site.GetPage "/studies" }}
+          <a class="yp-more" href="{{ .RelPermalink }}">스터디 전체 보기 <span aria-hidden="true">→</span></a>
+        {{ end }}
+      </section>
+    {{ end }}
+    {{ with site.GetPage "/tags" }}
+      <section>
+        <h2>주제별 글</h2>
+        <div class="yp-topics">
+          {{ range $topic := slice (dict "tag" "Radar" "label" "레이더") (dict "tag" "Autonomous Driving" "label" "자율주행") (dict "tag" "LLM" "label" "LLM") (dict "tag" "NVIDIA" "label" "NVIDIA") }}
+            {{ with site.GetPage (printf "/tags/%s" $topic.tag) }}
+              <a href="{{ .RelPermalink }}">{{ $topic.label }}</a>
+            {{ end }}
+          {{ end }}
+        </div>
+        <a class="yp-more" href="{{ .RelPermalink }}">전체 주제 보기 <span aria-hidden="true">→</span></a>
+      </section>
+    {{ end }}
+  </aside>
+</div>

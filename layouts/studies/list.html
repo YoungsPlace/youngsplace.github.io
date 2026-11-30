@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <div class="yp-index">
+    <h1>{{ .Title }}</h1>
+    {{ range $group := slice "실습" "자격증" }}
+      {{ $studies := where site.Sections "Params.studyGroup" $group }}
+      {{ with $studies }}
+        <section class="yp-study-group">
+          <h2>{{ $group }}</h2>
+          <ul class="yp-study-list">
+            {{ range .ByLastmod.Reverse }}
+              <li>
+                <a href="{{ .RelPermalink }}">
+                  <h3>{{ .Title }}</h3>
+                  <p>{{ .Description }}</p>
+                  <span class="yp-count">글 {{ len .RegularPagesRecursive }}편</span>
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}
