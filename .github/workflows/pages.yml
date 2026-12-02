@@ -26,6 +26,24 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Generate plain-text sitemap
+        shell: python
+        run: |
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          directory = Path("public")
+          sitemap = ElementTree.parse(directory / "sitemap.xml")
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = []
+          for page in sitemap.findall("sm:url", ns):
+              url = page.findtext("sm:loc", default="", namespaces=ns).strip()
+              if not url.startswith("https://") or any(char.isspace() for char in url):
+                  raise ValueError(f"Invalid sitemap URL: {url!r}")
+              urls.append(url)
+          if not urls:
+              raise ValueError("Expected at least one URL in the Hugo sitemap")
+          (directory / "sitemap.txt").write_text("\n".join(urls) + "\n", encoding="utf-8")
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
